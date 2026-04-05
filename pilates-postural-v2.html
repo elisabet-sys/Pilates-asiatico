@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pilates">
+<meta name="theme-color" content="#F5F0EA">
+<title>Pilates postural</title>
+<style>
+:root {
+  --bg: #F5F0EA;
+  --surface: #FDFAF7;
+  --surface2: #EEE9E1;
+  --border: rgba(100,80,60,0.13);
+  --border2: rgba(100,80,60,0.24);
+  --sage: #6B8F71;
+  --sage-light: #EBF2EC;
+  --sage-dark: #3E6644;
+  --blue: #4A7AAD;
+  --rose: #C4776E;
+  --text: #2E2820;
+  --text2: #6B5F52;
+  --text3: #9B8E82;
+  --r: 16px;
+  --rs: 10px;
+  --shadow: 0 2px 14px rgba(100,80,60,0.09);
+  --st: env(safe-area-inset-top,0px);
+  --sb: env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+
+.app{display:flex;height:100vh;height:100dvh}
+
+.sidebar{
+  width:290px;flex-shrink:0;
+  background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  padding-top:calc(var(--st) + 22px);
+  overflow-y:auto;overflow-x:hidden;
+}
+.logo{padding:0 22px 20px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.logo h1{font-size:22px;font-weight:600;line-height:1.25;color:var(--text)}
+.logo p{font-size:11px;color:var(--text3);margin-top:4px;font-weight:400}
+.sb-sec{padding:0 18px 18px}
+.sb-lbl{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:9px}
+
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.wpill{
+  padding:7px 3px;text-align:center;border-radius:var(--rs);
+  font-size:10.5px;cursor:pointer;border:1px solid var(--border);
+  background:var(--surface2);color:var(--text3);line-height:1.3;
+  transition:all .15s;user-select:none;-webkit-user-select:none;
+}
+.wpill:active{transform:scale(.94)}
+.wpill.cur{background:var(--sage);color:#fff;border-color:transparent;font-weight:600}
+.wpill.wdone{background:var(--sage-light);color:var(--sage-dark);border-color:transparent}
+
+.dtabs{display:flex;flex-direction:column;gap:7px}
+.dtab{
+  display:flex;align-items:center;gap:11px;padding:11px 13px;
+  border-radius:var(--rs);border:1px solid var(--border);cursor:pointer;
+  background:var(--surface2);transition:all .15s;user-select:none;-webkit-user-select:none;
+}
+.dtab:active{transform:scale(.98)}
+.dtab-ic{
+  width:30px;height:30px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;font-size:13px;
+  font-weight:600;flex-shrink:0;color:#fff;
+}
+.ic-A{background:var(--sage)} .ic-B{background:var(--blue)} .ic-C{background:var(--rose)}
+.dtab.sA{background:#EDF5EE;border-color:#B5D2B9}
+.dtab.sB{background:#ECF1F9;border-color:#B3C7DF}
+.dtab.sC{background:#F9EDEC;border-color:#DDB9B5}
+.dtab-info{flex:1;min-width:0}
+.dtab-name{font-size:12px;font-weight:600;color:var(--text)}
+.dtab-prog{font-size:11px;color:var(--text3);margin-top:1px}
+
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sc{background:var(--surface2);border-radius:var(--rs);padding:11px 8px;text-align:center}
+.sc-n{font-size:28px;font-weight:600;color:var(--text);line-height:1}
+.sc-l{font-size:10px;color:var(--text3);margin-top:4px;line-height:1.4}
+
+.main{flex:1;overflow-y:auto;padding:calc(var(--st) + 28px) 28px calc(var(--sb) + 28px)}
+.sh h2{font-size:28px;font-weight:600;color:var(--text);line-height:1.2}
+.sh-meta{display:flex;align-items:center;gap:14px;margin-top:7px}
+.sh-meta span{font-size:13px;color:var(--text3)}
+.pbar-wrap{margin-top:14px;height:3px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.pbar{height:100%;border-radius:99px;transition:width .4s ease}
+.ex-list{margin-top:18px}
+
+.ex-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:10px;overflow:hidden;
+  transition:opacity .25s;box-shadow:var(--shadow);
+}
+.ex-card.done-card{opacity:.38}
+.ex-hdr{display:flex;align-items:center;gap:13px;padding:16px 18px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ck{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border2);
+  background:transparent;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:transparent;transition:all .2s;
+}
+.ck:active{transform:scale(.85)}
+.ckA{background:var(--sage);border-color:var(--sage);color:#fff}
+.ckB{background:var(--blue);border-color:var(--blue);color:#fff}
+.ckC{background:var(--rose);border-color:var(--rose);color:#fff}
+.ex-info{flex:1;min-width:0}
+.ex-name{font-size:15px;font-weight:600;color:var(--text)}
+.ex-sets{font-size:12px;color:var(--text3);margin-top:2px}
+.tag{
+  font-size:10px;background:var(--surface2);color:var(--text2);
+  padding:3px 9px;border-radius:99px;white-space:nowrap;
+  border:1px solid var(--border);flex-shrink:0;
+}
+.arr{font-size:11px;color:var(--text3);margin-left:6px;display:inline-block;transition:transform .22s}
+.arr.open{transform:rotate(180deg)}
+.ex-body{padding:0 18px 16px 61px;display:none;border-top:1px solid var(--border);padding-top:14px}
+.ex-body.open{display:block}
+.ex-desc{font-size:14px;color:var(--text);line-height:1.7;margin-bottom:10px}
+.ex-tip{
+  font-size:13px;color:var(--sage-dark);background:var(--sage-light);
+  padding:10px 14px;border-radius:var(--rs);margin-bottom:13px;line-height:1.6;
+}
+.yt-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;padding:8px 14px;border-radius:var(--rs);
+  border:1px solid var(--border2);color:var(--text2);
+  text-decoration:none;background:transparent;
+}
+.yt-link:active{background:var(--surface2)}
+
+@media(max-width:820px){
+  html,body{overflow:auto}
+  .app{flex-direction:column;height:auto}
+  .sidebar{width:100%;border-right:none;border-bottom:1px solid var(--border);padding-top:calc(var(--st) + 14px);overflow-y:visible}
+  .main{padding:20px 16px calc(var(--sb) + 20px);overflow:visible}
+  .sh h2{font-size:22px}
+  .ex-body{padding-left:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">
+      <h1>Pilates postural &amp; antiedema</h1>
+      <p>3 sesiones &middot; 8 semanas &middot; en casa</p>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-lbl" id="week-label">Semana 1 de 8</div>
+      <div class="wgrid" id="week-row"></div>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Sesiones de esta semana</div>
+      <div class="dtabs" id="day-tabs"></div>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-lbl">Progreso total</div>
+      <div class="sgrid" id="stats-row"></div>
+    </div>
+  </aside>
+  <main class="main" id="main-area">
+    <div style="display:flex;align-items:center;justify-content:center;height:50vh;color:var(--text3);font-size:14px">Cargando&hellip;</div>
+  </main>
+</div>
+<script>
+const R={
+  A:{name:"Cuello, espalda alta &amp; brazos",short:"Día A",dur:"~22 min",color:"#6B8F71",exercises:[
+    {id:"a1",name:"Chin tuck cervical",sets:"3 × 10 rep · mantén 3 seg",target:"Cuello anterior",desc:"De pie o sentada con la espalda recta. Lleva la barbilla hacia atrás como si hicieras doble papada. Alarga la nuca hacia arriba. El movimiento es hacia atrás, nunca hacia abajo.",tip:"Ejercicio clave para tu cifosis cervical y los tendones del cuello. Con práctica diaria notarás cambios en pocas semanas.",yt:"https://www.youtube.com/results?search_query=chin+tuck+cifosis+cervical+postura"},
+    {id:"a2",name:"Wall angels — ángeles en pared",sets:"3 × 10 rep · muy lento",target:"Espalda alta, hombros",desc:"De pie contra la pared. Espalda, cabeza, codos y muñecas pegados en todo momento. Sube los brazos de Y a W lentamente. Si pierdes el contacto, reduce el rango.",tip:"Es el mejor ejercicio postural que existe. La movilidad viene con la práctica semanal.",yt:"https://www.youtube.com/results?search_query=wall+angels+postura+espalda+ejercicio"},
+    {id:"a3",name:"Retracción escapular",sets:"3 × 12 rep · mantén 2 seg",target:"Romboides, trapecio medio",desc:"De pie, brazos extendidos al frente. Lleva los codos atrás intentando unir los omóplatos. Sin subir los hombros. Aguanta 2 seg y libera lentamente.",tip:"El antídoto directo contra el encorvamiento. Trabaja exactamente los músculos que abren el pecho.",yt:"https://www.youtube.com/results?search_query=retraccion+escapular+postura+hombros+ejercicio"},
+    {id:"a4",name:"Flexiones en pared",sets:"3 × 12 rep",target:"Pecho, tríceps, hombros",desc:"Manos en la pared a la anchura de hombros. Baja el pecho hacia la pared doblando los codos. Empuja de vuelta. Cuerpo recto como una tabla, sin sacar el trasero.",tip:"Cuanto más alejada estés de la pared, más difícil. Empieza cerca y ve aumentando distancia con las semanas.",yt:"https://www.youtube.com/results?search_query=flexiones+pared+brazos+casa+mujeres"},
+    {id:"a5",name:"Remo con botella, un brazo",sets:"3 × 12 rep por brazo",target:"Dorsal ancho, bíceps",desc:"Apóyate en el respaldo de la silla con una mano. La otra tira la botella hacia la cadera, codo pegado al cuerpo. Controla la bajada durante 3 segundos.",tip:"Usa botella de 1–1,5 L. La bajada lenta es donde realmente se trabaja el músculo. No la regales.",yt:"https://www.youtube.com/results?search_query=remo+un+brazo+silla+botella+casa+espalda"},
+    {id:"a6",name:"Extensión de tríceps overhead",sets:"3 × 12 rep",target:"Tríceps, brazo posterior",desc:"De pie. Botella con ambas manos sobre la cabeza. Codos al techo pegados a las orejas. Baja la botella detrás de la cabeza. Solo se mueven los antebrazos. Extiende.",tip:"Trabaja la zona que más acumula flaccidez en el brazo. Codos fijos, solo antebrazos.",yt:"https://www.youtube.com/results?search_query=extension+triceps+overhead+botella+agua+casa"},
+    {id:"a7",name:"Estiramiento cervical final",sets:"2 min por cada lado",target:"Cuello, trapecio, tendones",desc:"Sentada. Inclina la oreja hacia el hombro. La mano opuesta pesa muy suavemente sobre la cabeza. Respira profundo. Repite al otro lado.",tip:"Solo el peso de la mano, nunca fuerces. Con el tiempo los tendones anteriores ceden y la cabeza vuelve a su posición natural.",yt:"https://www.youtube.com/results?search_query=estiramiento+cuello+trapecio+cervicales+menopausia"}
+  ]},
+  B:{name:"Core antiedema &amp; hombros",short:"Día B",dur:"~20 min",color:"#4A7AAD",exercises:[
+    {id:"b1",name:"Respiración diafragmática",sets:"5 ciclos × 2 rondas",target:"Drenaje linfático",desc:"Tumbada boca arriba. Mano en el vientre. Inhala 4 seg hinchando solo el abdomen. Exhala 6 seg vaciando completamente. El diafragma es la bomba linfática principal del cuerpo.",tip:"El ejercicio más potente para la retención de líquidos. El movimiento del diafragma bombea la linfa más que cualquier suplemento.",yt:"https://www.youtube.com/results?search_query=respiracion+diafragmatica+retencion+liquidos+drenaje"},
+    {id:"b2",name:"Pelvic tilt + imprinting Pilates",sets:"3 × 10 rep",target:"Core profundo, transverso",desc:"Tumbada, rodillas dobladas, pies en el suelo. Imprime suavemente la zona lumbar contra el suelo activando el abdomen profundo. El ombligo va hacia la columna. Suelta y repite.",tip:"Movimiento sutil pero activa el transverso abdominal, el músculo faja que contiene y reduce la inflamación abdominal.",yt:"https://www.youtube.com/results?search_query=pelvic+tilt+imprinting+pilates+abdomen+profundo"},
+    {id:"b3",name:"Dead bug modificado",sets:"3 × 8 rep alternando",target:"Core, coordinación, lumbar",desc:"Tumbada. Brazos hacia el techo, rodillas a 90°. Exhala y extiende brazo derecho y pierna izquierda hacia el suelo sin tocar. Inhala y vuelve. Alterna lados.",tip:"La zona lumbar no se despega del suelo en ningún momento. Si se arquea, reduce el rango hasta que el core sea más fuerte.",yt:"https://www.youtube.com/results?search_query=dead+bug+pilates+core+modificado+principiantes"},
+    {id:"b4",name:"Elevación lateral de hombros",sets:"3 × 12 rep",target:"Deltoides medios",desc:"De pie. Botella en cada mano. Sube los brazos a los lados hasta la altura del hombro. Baja muy lento contando 3 seg. Pausa abajo y sube de nuevo.",tip:"La bajada lenta es donde realmente se trabaja el músculo. Lento = eficaz = definición.",yt:"https://www.youtube.com/results?search_query=elevacion+lateral+hombros+botella+agua+casa"},
+    {id:"b5",name:"Press de hombros sentada",sets:"3 × 12 rep",target:"Deltoides, tríceps",desc:"Sentada en el borde de la silla, espalda recta. Botellas a la altura de los hombros, codos en 90°. Empuja hacia arriba hasta extender los brazos. Baja controlado.",tip:"No arquees la zona lumbar. Activa el abdomen durante todo el movimiento para proteger la espalda.",yt:"https://www.youtube.com/results?search_query=press+hombros+sentada+botella+agua+definir+brazos"},
+    {id:"b6",name:"Plancha modificada en rodillas",sets:"3 × 20–30 seg",target:"Core, hombros, espalda",desc:"Apoyada en manos y rodillas. Cuerpo recto desde rodillas hasta cabeza. Ombligo hacia dentro. Sin dejar caer caderas ni sacar el trasero. Respira durante todo el tiempo.",tip:"Cuando aguantes 30 seg con facilidad, extiende una pierna. Progresión natural sin riesgo de lesión.",yt:"https://www.youtube.com/results?search_query=plancha+modificada+rodillas+core+principiantes"},
+    {id:"b7",name:"Piernas en pared · Viparita Karani",sets:"5 minutos sin moverse",target:"Drenaje venoso y linfático",desc:"Siéntate junto a la pared y sube las piernas apoyándolas completamente. Cuerpo en 90°. Cierra los ojos. Respira. La gravedad drena piernas y zona abdominal.",tip:"El mejor antiedema que existe, más eficaz que cualquier suplemento. Pon alarma de 5 min y no te muevas.",yt:"https://www.youtube.com/results?search_query=viparita+karani+pared+retencion+liquidos+piernas+yoga"}
+  ]},
+  C:{name:"Fuerza completa &amp; drenaje activo",short:"Día C",dur:"~22 min",color:"#C4776E",exercises:[
+    {id:"c1",name:"Marcha activa en sitio",sets:"3 minutos continuos",target:"Sistema linfático",desc:"Marcha exagerando la elevación de rodillas. Mueve los brazos activamente en oposición. Los músculos de las piernas son la bomba linfática más grande del cuerpo.",tip:"Cada contracción de gemelos y muslos activa el drenaje. Fundamental como calentamiento y para combatir la retención.",yt:"https://www.youtube.com/results?search_query=marcha+activa+sitio+calentamiento+drenaje+linfatico"},
+    {id:"c2",name:"Superman alternado",sets:"3 × 10 rep · mantén 3 seg",target:"Espalda baja, glúteos",desc:"Tumbada boca abajo. Brazo derecho y pierna izquierda se elevan a la vez. Mantén 3 seg. Baja lento. Alterna. Cuello en posición neutra mirando al suelo.",tip:"Fundamental para la postura global. Fortalece la cadena posterior que mantiene el cuerpo erguido.",yt:"https://www.youtube.com/results?search_query=superman+alternado+espalda+baja+gluteos+casa"},
+    {id:"c3",name:"Curl de bíceps con botella",sets:"3 × 12 rep",target:"Bíceps, brazos anteriores",desc:"De pie. Botellas con palmas al frente. Codos pegados al cuerpo. Sube hasta los hombros. Baja lento contando 3 seg. Puedes alternar o hacer los dos a la vez.",tip:"El músculo se define más bajando lento que subiendo rápido. La bajada controlada es tu aliada principal.",yt:"https://www.youtube.com/results?search_query=curl+biceps+botella+agua+brazos+casa+definir"},
+    {id:"c4",name:"Rotación externa de hombro",sets:"3 × 12 rep",target:"Manguito rotador, postura",desc:"De pie. Codos doblados a 90° pegados al cuerpo. Rota los antebrazos hacia afuera abriendo el pecho, como una puerta. Vuelve. Lento y controlado.",tip:"Vital para la postura y para prevenir lesiones de hombro. Contrarresta directamente el encorvamiento hacia delante.",yt:"https://www.youtube.com/results?search_query=rotacion+externa+hombro+manguito+rotador+postura+ejercicio"},
+    {id:"c5",name:"Crunch Pilates",sets:"3 × 12 rep",target:"Recto abdominal, oblicuos",desc:"Tumbada. Manos detrás de la nuca sin tirar del cuello. Exhala y curva el tronco llevando costillas hacia pelvis. Solo despegan las escápulas del suelo. Inhala bajando.",tip:"La exhala al subir activa el transverso y protege la lumbar. El cuello va como continuación de la columna, sin forzarlo.",yt:"https://www.youtube.com/results?search_query=crunch+pilates+correcto+abdomen+mujeres+menopausia"},
+    {id:"c6",name:"Elevación de talones",sets:"3 × 15 rep · bajada 4 seg",target:"Gemelos, bomba venosa",desc:"De pie con apoyo en la pared. Sube de puntillas al máximo. Baja muy lento contando 4 seg. Esta acción activa la bomba venosa que impulsa el retorno linfático.",tip:"Hazlo también cuando esperas, cocinas o usas el ascensor. El efecto antiedema en piernas es inmediato.",yt:"https://www.youtube.com/results?search_query=elevacion+talones+gemelos+retencion+liquidos+antiedema"},
+    {id:"c7",name:"Automassage drenaje linfático",sets:"3 minutos",target:"Inflamación, brazos, cuello",desc:"Con la palma completamente plana, masajea desde la muñeca hacia la axila con presión muy suave de piel. Luego desde el cuello hacia la axila. Siempre en dirección al corazón.",tip:"Presión casi imperceptible, muy superficial. No es masaje muscular. La linfa corre justo bajo la piel y necesita presión mínima.",yt:"https://www.youtube.com/results?search_query=automassage+drenaje+linfatico+brazos+cuello+menopausia+casa"}
+  ]}
+};
+
+const WEEKS=8;
+let state={currentWeek:1,activeDay:'A',completed:{}};
+const expanded=new Set();
+
+function load(){try{const r=localStorage.getItem('pilates_v1');if(r)state=JSON.parse(r);}catch(e){}}
+function save(){try{localStorage.setItem('pilates_v1',JSON.stringify(state));}catch(e){}}
+function skey(w,d){return'w'+w+'_'+d;}
+function getDone(w,d){return state.completed[skey(w,d)]||[];}
+function sessionDone(w,d){return getDone(w,d).length>=R[d].exercises.length;}
+function weekDone(w){return['A','B','C'].every(d=>sessionDone(w,d));}
+function render(){renderWeeks();renderTabs();renderMain();renderStats();}
+
+function renderWeeks(){
+  document.getElementById('week-label').textContent='Semana '+state.currentWeek+' de '+WEEKS;
+  document.getElementById('week-row').innerHTML=Array.from({length:WEEKS},(_,i)=>{
+    const w=i+1;
+    const cls=weekDone(w)?'wpill wdone':w===state.currentWeek?'wpill cur':'wpill';
+    return'<div class="'+cls+'" onclick="setWeek('+w+')">Sem.'+w+(weekDone(w)?'<br>&#10003;':'')+'</div>';
+  }).join('');
+}
+
+function renderTabs(){
+  document.getElementById('day-tabs').innerHTML=['A','B','C'].map(d=>{
+    const dn=getDone(state.currentWeek,d).length,tot=R[d].exercises.length;
+    const sel=state.activeDay===d?'s'+d:'';
+    const prog=dn===tot?'&#10003; Completado':dn+' / '+tot+' ejercicios';
+    return'<div class="dtab '+sel+'" onclick="setDay(\''+d+'\')">'+
+      '<div class="dtab-ic ic-'+d+'">'+d+'</div>'+
+      '<div class="dtab-info">'+
+        '<div class="dtab-name">'+R[d].short+' — '+R[d].dur+'</div>'+
+        '<div class="dtab-prog">'+prog+'</div>'+
+      '</div></div>';
+  }).join('');
+}
+
+function renderMain(){
+  const d=state.activeDay,w=state.currentWeek,r=R[d];
+  const done=getDone(w,d);
+  const pct=Math.round(done.length/r.exercises.length*100);
+  let html='<div class="sh">'+
+    '<h2>'+r.name+'</h2>'+
+    '<div class="sh-meta"><span>'+r.dur+'</span><span>&middot;</span><span>'+done.length+' de '+r.exercises.length+' completados</span></div>'+
+    '<div class="pbar-wrap"><div class="pbar" style="width:'+pct+'%;background:'+r.color+'"></div></div>'+
+  '</div><div class="ex-list">';
+  r.exercises.forEach(ex=>{
+    const isDone=done.includes(ex.id),isOpen=expanded.has(ex.id);
+    html+='<div class="ex-card'+(isDone?' done-card':'')+'">'+
+      '<div class="ex-hdr" onclick="toggleExp(\''+ex.id+'\')">'+
+        '<div class="ck'+(isDone?' ck'+d:'')+'" onclick="event.stopPropagation();toggleEx(\''+w+'\',\''+d+'\',\''+ex.id+'\')">'+(isDone?'&#10003;':'')+'</div>'+
+        '<div class="ex-info"><div class="ex-name">'+ex.name+'</div><div class="ex-sets">'+ex.sets+'</div></div>'+
+        '<div class="tag">'+ex.target+'</div>'+
+        '<div class="arr'+(isOpen?' open':'')+'" id="arr-'+ex.id+'">&#9660;</div>'+
+      '</div>'+
+      '<div class="ex-body'+(isOpen?' open':'')+'" id="body-'+ex.id+'">'+
+        '<div class="ex-desc">'+ex.desc+'</div>'+
+        '<div class="ex-tip">'+ex.tip+'</div>'+
+        '<a class="yt-link" href="'+ex.yt+'" target="_blank">Ver ejercicio en YouTube &rarr;</a>'+
+      '</div></div>';
+  });
+  html+='</div>';
+  document.getElementById('main-area').innerHTML=html;
+}
+
+function renderStats(){
+  let totS=0,totEx=0,wComp=0;
+  for(let w=1;w<=WEEKS;w++){
+    let wd=true;
+    for(const d of['A','B','C']){
+      const dn=getDone(w,d).length,tot=R[d].exercises.length;
+      totEx+=dn;if(dn===tot)totS++;else wd=false;
+    }
+    if(wd)wComp++;
+  }
+  const pct=Math.round(totS/(WEEKS*3)*100);
+  document.getElementById('stats-row').innerHTML=
+    '<div class="sc"><div class="sc-n">'+wComp+'</div><div class="sc-l">Semanas<br>completadas</div></div>'+
+    '<div class="sc"><div class="sc-n">'+totS+'</div><div class="sc-l">Sesiones<br>completadas</div></div>'+
+    '<div class="sc"><div class="sc-n">'+totEx+'</div><div class="sc-l">Ejercicios<br>marcados</div></div>'+
+    '<div class="sc"><div class="sc-n">'+pct+'%</div><div class="sc-l">Progreso<br>total</div></div>';
+}
+
+window.toggleExp=function(id){
+  const body=document.getElementById('body-'+id),arr=document.getElementById('arr-'+id);
+  if(!body||!arr)return;
+  if(expanded.has(id)){expanded.delete(id);body.classList.remove('open');arr.classList.remove('open');}
+  else{expanded.add(id);body.classList.add('open');arr.classList.add('open');}
+};
+window.toggleEx=function(w,d,id){
+  const key=skey(w,d);
+  if(!state.completed[key])state.completed[key]=[];
+  const idx=state.completed[key].indexOf(id);
+  if(idx>-1)state.completed[key].splice(idx,1);else state.completed[key].push(id);
+  save();render();
+};
+window.setWeek=function(w){state.currentWeek=w;expanded.clear();render();};
+window.setDay=function(d){state.activeDay=d;expanded.clear();render();};
+
+load();render();
+</script>
+</body>
+</html>
